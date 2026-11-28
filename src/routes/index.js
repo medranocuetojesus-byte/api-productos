@@ -10,9 +10,11 @@ const { Router } = require('express')
 const productoRoutes = require('./producto.routes')
 const clienteRoutes = require('./cliente.routes')
 const proveedorRoutes = require('./proveedor.routes')
+const tiendaRoutes = require('./tienda.routes')
 
 //Esto es solo uno para todas las rutas
 const router = Router()
+router.use('/tiendas', tiendaRoutes)
 
 //Esto es por cada routes **
 router.use('/productos', productoRoutes)

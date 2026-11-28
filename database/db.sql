@@ -69,3 +69,26 @@ INSERT INTO proveedores
     ('Electro Sur S.R.L.', 'Miguel Paredes', '20345678901', 'Av. Grau 150, Chincha Alta');
 
 SELECT * FROM proveedores;
+
+
+CREATE TABLE IF NOT EXISTS tiendas
+(
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    ciudad      VARCHAR(100) NOT NULL,
+    direccion   VARCHAR(200) NOT NULL,
+    telefono    CHAR(9)      NOT NULL,
+    responsable VARCHAR(100) NOT NULL,
+    apertura    TIME         NOT NULL,
+    cierre      TIME         NOT NULL,
+    create_at   DATETIME     NOT NULL DEFAULT NOW(),
+    update_at   DATETIME     NULL
+) ENGINE = INNODB;
+
+INSERT INTO tiendas
+    (ciudad, direccion, telefono, responsable, apertura, cierre)
+VALUES
+    ('Lima', 'Av. Larco 1250, Miraflores', '987654321', 'Carlos Ramírez', '09:00', '21:00'),
+    ('Chincha Alta', 'Jr. Bolognesi 456', '912345678', 'María Torres', '08:30', '20:00'),
+    ('Ica', 'Calle Lima 789', '934567890', 'Luis Quispe', '09:00', '19:30');
+
+SELECT * FROM tiendas;

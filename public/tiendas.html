@@ -1,11 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <span>Tiendas</span>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiendas - Express NodeJS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./css/estilos.css" />
+  </head>
+  <body>
+    <nav class="navbar-app">
+      <a class="marca" href="/">Tienda Perú</a>
+      <ul>
+        <li><a class="enlace" href="/index.html">Productos</a></li>
+        <li><a class="enlace activo" href="/tiendas.html">Tiendas</a></li>
+      </ul>
+    </nav>
+
+    <div class="container py-4">
+      <h1 class="mb-4">Mantenimiento de tiendas</h1>
+      <div id="mensaje" class="mb-3"></div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Formulario -->
+      <div class="col-12 md:col-4">
+        <div class="card">
+          <div class="card-header" id="tituloFormulario">Nueva tienda</div>
+          <div class="card-body">
+            <form id="formTienda">
+              <input type="hidden" id="id" />
+
+              <div class="mb-3">
+                <label for="ciudad" class="form-label">Ciudad</label>
+                <input type="text" id="ciudad" maxlength="100" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="direccion" class="form-label">Dirección</label>
+                <input type="text" id="direccion" maxlength="200" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input
+                  type="text"
+                  id="telefono"
+                  inputmode="numeric"
+                  pattern="[0-9]{9}"
+                  maxlength="9"
+                  title="9 dígitos"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="responsable" class="form-label">Responsable</label>
+                <input type="text" id="responsable" maxlength="100" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="apertura" class="form-label">Apertura</label>
+                <input type="time" id="apertura" value="09:00" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="cierre" class="form-label">Cierre</label>
+                <input type="time" id="cierre" value="21:00" class="form-control" required />
+              </div>
+
+              <div>
+                <button type="submit" class="btn-solid theme-primary">Guardar</button>
+                <button type="button" id="cancelar" class="btn-solid theme-secondary">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla -->
+      <div class="col-12 md:col-8">
+        <form id="formBuscar" class="d-flex gap-2 mb-3">
+          <input
+            type="text"
+            id="buscarId"
+            class="form-control"
+            placeholder="Escriba el ID"
+            required
+          />
+          <button type="submit" class="btn-solid theme-secondary">Buscar</button>
+          <button type="button" id="mostrarTodos" class="btn-solid theme-secondary">Ver todos</button>
+        </form>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Ciudad</th>
+                <th>Dirección</th>
+                <th>Teléfono</th>
+                <th>Responsable</th>
+                <th>Apertura</th>
+                <th>Cierre</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTabla"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="./js/tienda.js"></script>
+  </body>
 </html>
